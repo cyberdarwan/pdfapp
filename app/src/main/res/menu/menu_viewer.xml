@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_search"
+        android:title="@string/menu_search" />
+    <item
+        android:id="@+id/action_go_to_page"
+        android:title="@string/menu_go_to_page" />
+    <item
+        android:id="@+id/action_organize"
+        android:title="@string/menu_organize" />
+    <item
+        android:id="@+id/action_share"
+        android:title="@string/menu_share" />
+    <item
+        android:id="@+id/action_info"
+        android:title="@string/menu_info" />
+</menu>

@@ -1,0 +1,23 @@
+<resources>
+    <color name="brand_primary">#E65A4B</color>
+    <color name="brand_primary_dark">#C93B2B</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_container">#3D1B18</color>
+    <color name="brand_on_container">#FFDAD5</color>
+
+    <color name="surface_bg">#111113</color>
+    <color name="surface_card">#1A1A1E</color>
+    <color name="surface_elevated">#222227</color>
+    <color name="surface_variant">#26262C</color>
+    <color name="canvas_bg">#0A0A0C</color>
+    <color name="divider">#2C2C33</color>
+
+    <color name="text_primary">#F4F4F5</color>
+    <color name="text_secondary">#A1A1AA</color>
+    <color name="text_tertiary">#71717A</color>
+
+    <color name="icon_tint">#E4E4E7</color>
+    <color name="icon_tint_muted">#8A8A94</color>
+    <color name="pill_bg">#E627272A</color>
+    <color name="pill_text">#F4F4F5</color>
+</resources>

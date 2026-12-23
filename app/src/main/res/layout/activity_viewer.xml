@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootViewer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas_bg">
+
+    <!-- Zoomable continuous vertical PDF canvas -->
+    <com.quickpdf.viewer.ui.ZoomablePdfContainer
+        android:id="@+id/zoomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPages"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="68dp"
+            android:paddingBottom="96dp"
+            android:scrollbars="vertical" />
+    </com.quickpdf.viewer.ui.ZoomablePdfContainer>
+
+    <!-- Floating Top Chrome (Toolbar + optional Search Bar) -->
+    <LinearLayout
+        android:id="@+id/topChrome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@color/surface_card"
+        android:elevation="4dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/done"
+                android:src="@drawable/ic_back"
+                app:tint="@color/icon_tint" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="middle"
+                    android:fontFamily="sans-serif-medium"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <View
+                    android:id="@+id/unsavedDot"
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_unsaved_dot"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnUndo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/edit"
+                android:src="@drawable/ic_undo"
+                android:visibility="gone"
+                app:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnRedo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/edit"
+                android:src="@drawable/ic_redo"
+                android:visibility="gone"
+                app:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnReadingMode"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/reading_mode_dark"
+                android:src="@drawable/ic_theme"
+                app:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnSave"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/save"
+                android:src="@drawable/ic_save"
+                android:visibility="gone"
+                app:tint="@color/brand_primary" />
+
+            <ImageButton
+                android:id="@+id/btnDoneEdit"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/done"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/brand_primary" />
+
+            <ImageButton
+                android:id="@+id/btnMore"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_info"
+                android:src="@drawable/ic_more"
+                app:tint="@color/icon_tint" />
+        </LinearLayout>
+
+        <!-- Inline Search Bar -->
+        <LinearLayout
+            android:id="@+id/searchBar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_search_box"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_search"
+                app:tint="@color/icon_tint_muted" />
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/search_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvSearchCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="6dp"
+                android:paddingEnd="4dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <ImageButton
+                android:id="@+id/btnSearchPrev"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_search"
+                android:src="@drawable/ic_arrow_up"
+                app:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnSearchNext"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu_search"
+                android:src="@drawable/ic_arrow_down"
+                app:tint="@color/icon_tint" />
+
+            <ImageButton
+                android:id="@+id/btnSearchClose"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cancel"
+                android:src="@drawable/ic_close"
+                app:tint="@color/icon_tint" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+    </LinearLayout>
+
+    <!-- Compact floating page pill shown when chrome is hidden -->
+    <TextView
+        android:id="@+id/tvPagePill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_pill"
+        android:clickable="true"
+        android:elevation="3dp"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/pill_text"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <!-- Bottom View Chrome -->
+    <LinearLayout
+        android:id="@+id/bottomViewBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/surface_card"
+        android:elevation="6dp"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <TextView
+                android:id="@+id/tvPageIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_surface_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:minWidth="58dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColor="@color/text_primary"
+                android:textSize="12.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekPage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:progressTint="@color/brand_primary"
+                android:thumbTint="@color/brand_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnToggleEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:fontFamily="sans-serif-medium"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp"
+                android:text="@string/edit"
+                android:textAllCaps="false"
+                android:textColor="@color/brand_on_primary"
+                android:textSize="13.5sp"
+                app:backgroundTint="@color/brand_primary"
+                app:cornerRadius="20dp"
+                app:icon="@drawable/ic_edit"
+                app:iconPadding="6dp"
+                app:iconSize="16dp"
+                app:iconTint="@color/brand_on_primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom Edit Toolbar -->
+    <LinearLayout
+        android:id="@+id/bottomEditBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/surface_card"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+
+        <!-- Subtle two-finger hint -->
+        <TextView
+            android:id="@+id/tvEditHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface_variant"
+            android:gravity="center"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:text="@string/edit_hint_two_finger"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <!-- Color & stroke width sub-bar -->
+        <LinearLayout
+            android:id="@+id/toolOptionsBar"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/colorSwatchContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+
+            <View
+                android:id="@+id/optionsDivider"
+                android:layout_width="1dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@color/divider" />
+
+            <LinearLayout
+                android:id="@+id/sizeContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+
+        <!-- Primary 7-tool strip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <LinearLayout android:id="@+id/toolPan" style="@style/QuickPdfToolButton">
+                <ImageView android:layout_width="21dp" android:layout_height="21dp" android:contentDescription="@null" android:src="@drawable/ic_pan" app:tint="@color/icon_tint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/tool_view" android:textColor="@color/text_secondary" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/toolPen" style="@style/QuickPdfToolButton">
+                <ImageView android:layout_width="21dp" android:layout_height="21dp" android:contentDescription="@null" android:src="@drawable/ic_edit" app:tint="@color/icon_tint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/tool_pen" android:textColor="@color/text_secondary" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/toolHighlight" style="@style/QuickPdfToolButton">
+                <ImageView android:layout_width="21dp" android:layout_height="21dp" android:contentDescription="@null" android:src="@drawable/ic_highlight" app:tint="@color/icon_tint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/tool_highlight" android:textColor="@color/text_secondary" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/toolText" style="@style/QuickPdfToolButton">
+                <ImageView android:layout_width="21dp" android:layout_height="21dp" android:contentDescription="@null" android:src="@drawable/ic_text" app:tint="@color/icon_tint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/tool_text" android:textColor="@color/text_secondary" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/toolSign" style="@style/QuickPdfToolButton">
+                <ImageView android:layout_width="21dp" android:layout_height="21dp" android:contentDescription="@null" android:src="@drawable/ic_sign" app:tint="@color/icon_tint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/tool_sign" android:textColor="@color/text_secondary" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/toolErase" style="@style/QuickPdfToolButton">
+                <ImageView android:layout_width="21dp" android:layout_height="21dp" android:contentDescription="@null" android:src="@drawable/ic_erase" app:tint="@color/icon_tint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/tool_erase" android:textColor="@color/text_secondary" android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/toolPages" style="@style/QuickPdfToolButton">
+                <ImageView android:layout_width="21dp" android:layout_height="21dp" android:contentDescription="@null" android:src="@drawable/ic_pages" app:tint="@color/icon_tint" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/tool_pages" android:textColor="@color/text_secondary" android:textSize="10.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Loading & Saving Overlay -->
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:clickable="true"
+        android:elevation="12dp"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            app:cardBackgroundColor="@color/surface_card"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp">
+
+                <ProgressBar
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:indeterminateTint="@color/brand_primary" />
+
+                <TextView
+                    android:id="@+id/tvLoadingLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:text="@string/saving_pdf"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+
+</FrameLayout>

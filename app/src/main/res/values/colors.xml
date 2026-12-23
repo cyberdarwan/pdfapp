@@ -1,0 +1,40 @@
+<resources>
+    <!-- Crisp, calm warm-crimson accent with clean neutral surfaces -->
+    <color name="brand_primary">#C93B2B</color>
+    <color name="brand_primary_dark">#A32D20</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_container">#FCEAE8</color>
+    <color name="brand_on_container">#6E1A11</color>
+
+    <color name="surface_bg">#FAFAFA</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_elevated">#FFFFFF</color>
+    <color name="surface_variant">#F0F0F2</color>
+    <color name="canvas_bg">#E6E7EB</color>
+    <color name="divider">#E2E3E7</color>
+
+    <color name="text_primary">#18181B</color>
+    <color name="text_secondary">#5A5A63</color>
+    <color name="text_tertiary">#8A8A94</color>
+
+    <color name="icon_tint">#27272A</color>
+    <color name="icon_tint_muted">#71717A</color>
+    <color name="pill_bg">#E618181B</color>
+    <color name="pill_text">#FFFFFF</color>
+
+    <color name="ic_launcher_bg">#C93B2B</color>
+
+    <!-- Annotation palette -->
+    <color name="ink_black">#111111</color>
+    <color name="ink_blue">#1D4ED8</color>
+    <color name="ink_red">#DC2626</color>
+    <color name="ink_green">#15803D</color>
+    <color name="ink_orange">#EA580C</color>
+    <color name="ink_white">#FFFFFF</color>
+
+    <color name="hl_yellow">#FFE600</color>
+    <color name="hl_green">#4ADE80</color>
+    <color name="hl_pink">#F472B6</color>
+    <color name="hl_blue">#38BDF8</color>
+    <color name="hl_orange">#FB923C</color>
+</resources>
