@@ -58,6 +58,15 @@ gradle testDebugUnitTest lintRelease assembleRelease
 
 The signed APK is output to `app/build/outputs/apk/release/app-release.apk`.
 
+### Automated Builds (GitHub Actions)
+[`.github/workflows/release.yml`](.github/workflows/release.yml) runs tests, lint, builds and verifies the signed APK, and attaches `QuickPDF-<tag>.apk` + its `.sha256` file to the GitHub Release (on any pushed `v*` tag or manual **Actions → Build & Release APK → Run workflow**).
+
+Add these four repository secrets under **Settings → Secrets and variables → Actions** before running it:
+- `KEYSTORE_BASE64` — base64-encoded PKCS#12/JKS keystore (`base64 -w0 quickpdf-release.jks`)
+- `KEYSTORE_PASSWORD`
+- `KEY_ALIAS`
+- `KEY_PASSWORD`
+
 ## Honest Scope & Limitations
 - Does not open password-protected or PKCS#7 public-key-encrypted PDFs.
 - Saved signatures and recent-file metadata are stored in Android `MODE_PRIVATE` `SharedPreferences` (sandboxed from other apps and excluded from cloud/ADB backup, though not Keystore-encrypted against root access).
