@@ -1196,9 +1196,11 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
 
     override fun onDestroy() {
         searchJob?.cancel()
-        val r = renderer
-        kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
-            r.close()
+        if (::renderer.isInitialized) {
+            val r = renderer
+            kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
+                r.close()
+            }
         }
         super.onDestroy()
     }

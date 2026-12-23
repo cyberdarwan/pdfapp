@@ -36,7 +36,7 @@ Most mobile PDF apps weigh 80–200 MB and bundle ad SDKs, trackers, cloud sync,
 - **Search & Share:** In-document text search (respects reordered pages) and safe sharing via `FileProvider` (`share/` only, sanitized filenames, `ClipData.newUri`).
 
 ## Install
-Download `QuickPDF-v1.0.0.apk` from the **Releases** page, verify its SHA-256 against the release checksum, and install on Android 7.0+ (`minSdk 24`, `targetSdk 35`).
+Download the latest `QuickPDF-v*.apk` from the **Releases** page, verify its SHA-256 against the release checksum, and install on Android 7.0+ (`minSdk 24`, `targetSdk 35`).
 
 ## Build from Source
 Requires JDK 17+ and Android SDK 35.

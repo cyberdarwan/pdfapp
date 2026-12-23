@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
             // Least privilege: request read-only access since saves write to a user-chosen document.
             try {
                 contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            } catch (_: SecurityException) {
+            } catch (_: Exception) {
             }
             launchViewer(uri, startPage = 0, fromRecents = false)
         }

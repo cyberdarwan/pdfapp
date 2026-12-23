@@ -20,14 +20,11 @@ import java.nio.file.Files
 class PdfBoxNoBouncyCastleTest {
 
     @Test
-    fun bouncyCastleIsAbsentFromClasspath() {
-        val loaded = try {
-            Class.forName("org.bouncycastle.jce.provider.BouncyCastleProvider")
-            true
-        } catch (_: ClassNotFoundException) {
-            false
-        }
-        assertTrue("org.bouncycastle must not be on the classpath", !loaded)
+    fun pdfBoxBouncyCastleArtifactsAreAbsent() {
+        val cp = System.getProperty("java.class.path").orEmpty()
+        assertTrue("bcprov-jdk15to18 must be excluded from pdfbox-android", !cp.contains("bcprov-jdk15to18"))
+        assertTrue("bcpkix must be excluded from pdfbox-android", !cp.contains("bcpkix-"))
+        assertTrue("bcutil must be excluded from pdfbox-android", !cp.contains("bcutil-"))
     }
 
     @Test

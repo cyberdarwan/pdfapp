@@ -5,5 +5,5 @@
             <corners android:radius="14dp" />
         </shape>
     </item>
-    <item android:drawable="?attr/selectableItemBackgroundBorderless" />
+    <item android:drawable="@android:color/transparent" />
 </selector>

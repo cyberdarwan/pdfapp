@@ -106,6 +106,11 @@ jobs:
             exit 1
           fi
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK_SRC"
+          BC_COUNT=$(grep -cE "^org\.bouncycastle\..*:" app/build/outputs/mapping/release/mapping.txt || true)
+          if [ "$BC_COUNT" -ne 0 ]; then
+            echo "::error::Expected 0 org.bouncycastle classes in release mapping, found $BC_COUNT"
+            exit 1
+          fi
           APK_NAME="QuickPDF-${TAG}.apk"
           mkdir -p dist
           cp "$APK_SRC" "dist/${APK_NAME}"
