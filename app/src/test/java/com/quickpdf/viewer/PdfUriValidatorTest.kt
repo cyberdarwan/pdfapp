@@ -28,7 +28,7 @@ class PdfUriValidatorTest {
         assertFalse(PdfUriValidator.isAllowedExternalUri("content", null, pkg))
         assertFalse(PdfUriValidator.isAllowedExternalUri("content", "", pkg))
         assertFalse(PdfUriValidator.isAllowedExternalUri("content", "$pkg.fileprovider", pkg))
-        assertFalse(PdfUriValidator.isAllowedExternalUri("content", "COM.QUICKPDF.VIEWER.FILEPROVIDER", pkg))
+        assertFalse(PdfUriValidator.isAllowedExternalUri("content", "${pkg.uppercase()}.FILEPROVIDER", pkg))
     }
 
     @Test
