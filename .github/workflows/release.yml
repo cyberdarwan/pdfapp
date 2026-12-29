@@ -111,6 +111,19 @@ jobs:
             echo "::error::Expected 0 org.bouncycastle classes in release mapping, found $BC_COUNT"
             exit 1
           fi
+          # Allow only package header and AndroidX Core's self-scoped DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
+          UNEXPECTED_PERMS=$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions "$APK_SRC" \
+            | grep -vE "^(package: .*|(uses-)?permission: (name=')?io\.github\.cyberdarwan\.quickpdf\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'?)$" || true)
+          if [ -n "$UNEXPECTED_PERMS" ]; then
+            echo "::error::Unexpected permissions found in release APK:"
+            echo "$UNEXPECTED_PERMS"
+            exit 1
+          fi
+          SO_COUNT=$(unzip -l "$APK_SRC" | grep -cE '\.so$' || true)
+          if [ "$SO_COUNT" -ne 0 ]; then
+            echo "::error::Expected 0 native .so libraries in release APK, found $SO_COUNT"
+            exit 1
+          fi
           APK_NAME="QuickPDF-${TAG}.apk"
           mkdir -p dist
           cp "$APK_SRC" "dist/${APK_NAME}"
