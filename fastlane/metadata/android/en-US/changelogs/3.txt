@@ -1,0 +1,3 @@
+- Changed applicationId to io.github.cyberdarwan.quickpdf (uninstall v1.0.x before upgrading)
+- Added optional Block screenshots toggle in the viewer menu (enabled by default)
+- Added Gradle wrapper, CI checks, and automated zero-permission / zero-.so release verification
