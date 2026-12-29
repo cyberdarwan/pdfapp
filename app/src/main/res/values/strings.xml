@@ -63,6 +63,7 @@
     <string name="menu_go_to_page">Go to page</string>
     <string name="menu_organize">Organize pages</string>
     <string name="menu_share">Share</string>
+    <string name="menu_block_screenshots">Block screenshots</string>
     <string name="menu_info">Document info</string>
     <string name="edit_hint_two_finger">Tip: Use two fingers to zoom &amp; scroll while editing</string>
 </resources>

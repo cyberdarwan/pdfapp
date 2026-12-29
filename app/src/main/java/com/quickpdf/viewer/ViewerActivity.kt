@@ -1,6 +1,7 @@
 package com.quickpdf.viewer
 
 import android.content.ClipData
+import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
@@ -144,7 +145,7 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        applyScreenSecurity(isScreenshotBlocked())
         binding = ActivityViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -295,6 +296,7 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
         binding.btnMore.setOnClickListener { anchor ->
             val popup = PopupMenu(this, anchor)
             popup.menuInflater.inflate(R.menu.menu_viewer, popup.menu)
+            popup.menu.findItem(R.id.action_block_screenshots)?.isChecked = isScreenshotBlocked()
             popup.setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     R.id.action_search -> {
@@ -311,6 +313,13 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
                     }
                     R.id.action_share -> {
                         sharePdf()
+                        true
+                    }
+                    R.id.action_block_screenshots -> {
+                        val blocked = !isScreenshotBlocked()
+                        setScreenshotBlocked(blocked)
+                        applyScreenSecurity(blocked)
+                        item.isChecked = blocked
                         true
                     }
                     R.id.action_info -> {
@@ -1205,7 +1214,28 @@ class ViewerActivity : AppCompatActivity(), PdfPageView.Listener {
         super.onDestroy()
     }
 
+    private fun isScreenshotBlocked(): Boolean =
+        getSharedPreferences(PREFS_VIEWER, Context.MODE_PRIVATE)
+            .getBoolean(KEY_BLOCK_SCREENSHOTS, true)
+
+    private fun setScreenshotBlocked(blocked: Boolean) {
+        getSharedPreferences(PREFS_VIEWER, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_BLOCK_SCREENSHOTS, blocked)
+            .apply()
+    }
+
+    private fun applyScreenSecurity(blocked: Boolean) {
+        if (blocked) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
     companion object {
         const val EXTRA_LAUNCH_TOKEN = "extra_launch_token"
+        private const val PREFS_VIEWER = "quickpdf_viewer_prefs"
+        private const val KEY_BLOCK_SCREENSHOTS = "block_screenshots"
     }
 }
