@@ -1,0 +1,14 @@
+QuickPDF is a lightweight (3.6 MB), 100% offline, PDF-only viewer and basic editor built for privacy, speed, and minimal attack surface.
+
+Unlike bloated PDF apps, QuickPDF declares zero Android system permissions (no INTERNET, no broad storage access), bundles no native C/C++ libraries, contains no ads or trackers, and uses Android's built-in PdfRenderer and Storage Access Framework.
+
+Features:
+* Viewing: continuous scroll, pinch/double-tap zoom, tap-to-hide bars, page scrubber, jump-to-page, and Normal, Dark, and Sepia reading modes.
+* Lossless basic editing (original selectable text stays intact): draw, highlight, add/edit/delete text, vector signature pad with optional save-for-reuse, eraser, and 40-step undo/redo.
+* Page organizer: jump, rotate 90°, reorder, or delete pages.
+* Search & share: in-document text search and safe sharing via FileProvider.
+* Non-destructive saving via Android's system file picker.
+
+Limitations:
+* Does not yet open password-protected or PKCS#7 public-key-encrypted PDFs.
+* Saved signatures and recent-file metadata are stored locally in private SharedPreferences (not Keystore-encrypted against root).
