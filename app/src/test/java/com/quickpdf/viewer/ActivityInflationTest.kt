@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.PopupMenu
 import com.quickpdf.viewer.model.NormPoint
@@ -62,7 +63,7 @@ class ActivityInflationTest {
 
     @Test
     fun viewerActivityRejectsFileAndSelfProviderUris() {
-        val fileIntent = Intent(Intent.ACTION_VIEW, Uri.parse("file:///data/data/com.quickpdf.viewer/shared_prefs/a.xml"))
+        val fileIntent = Intent(Intent.ACTION_VIEW, Uri.parse("file:///data/data/io.github.cyberdarwan.quickpdf/shared_prefs/a.xml"))
         val fileActivity = Robolectric.buildActivity(ViewerActivity::class.java, fileIntent).create().get()
         assertTrue(fileActivity.isFinishing)
 
@@ -158,5 +159,17 @@ class ActivityInflationTest {
         val sigBmp = Bitmap.createBitmap(300, 150, Bitmap.Config.ARGB_8888)
         sigPad.draw(Canvas(sigBmp))
         sigBmp.recycle()
+    }
+
+    @Test
+    fun viewerActivityBlocksScreenshotsByDefault() {
+        val uri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3Asample.pdf")
+        val token = InternalLaunchRegistry.issue(uri.toString(), startPage = 0, fromRecents = false)
+        val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            putExtra(ViewerActivity.EXTRA_LAUNCH_TOKEN, token)
+        }
+        val activity = Robolectric.buildActivity(ViewerActivity::class.java, intent).create().get()
+        assertTrue((activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE) != 0)
     }
 }

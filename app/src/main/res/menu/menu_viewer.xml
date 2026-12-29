@@ -13,6 +13,10 @@
         android:id="@+id/action_share"
         android:title="@string/menu_share" />
     <item
+        android:id="@+id/action_block_screenshots"
+        android:checkable="true"
+        android:title="@string/menu_block_screenshots" />
+    <item
         android:id="@+id/action_info"
         android:title="@string/menu_info" />
 </menu>

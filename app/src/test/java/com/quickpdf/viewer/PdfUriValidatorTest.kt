@@ -8,7 +8,7 @@ import org.junit.Test
 
 class PdfUriValidatorTest {
 
-    private val pkg = "com.quickpdf.viewer"
+    private val pkg = "io.github.cyberdarwan.quickpdf"
 
     @Test
     fun allowsExternalContentUrisOnly() {
@@ -28,7 +28,7 @@ class PdfUriValidatorTest {
         assertFalse(PdfUriValidator.isAllowedExternalUri("content", null, pkg))
         assertFalse(PdfUriValidator.isAllowedExternalUri("content", "", pkg))
         assertFalse(PdfUriValidator.isAllowedExternalUri("content", "$pkg.fileprovider", pkg))
-        assertFalse(PdfUriValidator.isAllowedExternalUri("content", "COM.QUICKPDF.VIEWER.FILEPROVIDER", pkg))
+        assertFalse(PdfUriValidator.isAllowedExternalUri("content", "${pkg.uppercase()}.FILEPROVIDER", pkg))
     }
 
     @Test
