@@ -62,7 +62,7 @@ class ActivityInflationTest {
 
     @Test
     fun viewerActivityRejectsFileAndSelfProviderUris() {
-        val fileIntent = Intent(Intent.ACTION_VIEW, Uri.parse("file:///data/data/com.quickpdf.viewer/shared_prefs/a.xml"))
+        val fileIntent = Intent(Intent.ACTION_VIEW, Uri.parse("file:///data/data/io.github.cyberdarwan.quickpdf/shared_prefs/a.xml"))
         val fileActivity = Robolectric.buildActivity(ViewerActivity::class.java, fileIntent).create().get()
         assertTrue(fileActivity.isFinishing)
 

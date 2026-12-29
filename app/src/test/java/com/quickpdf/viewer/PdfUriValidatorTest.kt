@@ -8,7 +8,7 @@ import org.junit.Test
 
 class PdfUriValidatorTest {
 
-    private val pkg = "com.quickpdf.viewer"
+    private val pkg = "io.github.cyberdarwan.quickpdf"
 
     @Test
     fun allowsExternalContentUrisOnly() {

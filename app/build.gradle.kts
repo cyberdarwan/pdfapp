@@ -17,7 +17,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.quickpdf.viewer"
+        applicationId = "io.github.cyberdarwan.quickpdf"
         minSdk = 24
         targetSdk = 35
         versionCode = 2
